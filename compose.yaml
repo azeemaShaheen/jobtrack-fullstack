@@ -1,0 +1,35 @@
+services:
+  mongo:
+    image: mongo:7.0
+    env_file:
+      - mongo.env
+    volumes:
+      - jobtrack-db-data:/data/db
+    networks:
+      - jobtrack-network
+
+  backend:
+    image: jobtrack-backend:v1
+    env_file:
+      - backend.env
+    depends_on:
+      - mongo
+    networks:
+      - jobtrack-network
+
+  frontend:
+    image: jobtrack-frontend:v1
+    ports:
+      - "8082:80"
+    depends_on:
+      - backend
+    networks:
+      - jobtrack-network
+
+networks:
+  jobtrack-network:
+    external: true
+
+volumes:
+  jobtrack-db-data:
+    external: true
