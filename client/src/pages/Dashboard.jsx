@@ -43,7 +43,7 @@ function Dashboard({
 
         <div className="top">
           <div>
-            <h1>Application dashboard</h1>
+            <h1>Application Dashboard | CI/CD Demo</h1>
             <p>Every opportunity, organized in one place.</p>
           </div>
 
